@@ -1,10 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -19,27 +22,49 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity
-            android:name=".Firstscreen"
+            android:name=".FirstScreen"
             android:exported="false"
             android:immersive="true"
+            android:label="@string/main_screen"
+            android:theme="@style/Theme.TGV2N2Screen"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ETCSscreen"
+            android:name=".EtcsScreen"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".SettingsPage"
-            android:exported="false"
-            android:theme="@style/Theme.Settings"
+            android:immersive="true"
+            android:label="@string/etcs_screen"
+            android:theme="@style/Theme.TGV2N2Screen"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".SIACScreen"
             android:exported="false"
+            android:immersive="true"
+            android:label="@string/siac_screen"
             android:theme="@style/Theme.SIAC"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Voyants"
+            android:exported="false"
+            android:immersive="true"
+            android:label="@string/indicators_screen"
+            android:theme="@style/Theme.TGV2N2.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SettingsPage"
+            android:exported="false"
+            android:immersive="false"
+            android:label="@string/title_setting_page"
+            android:theme="@style/Theme.Settings"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".LoadingScreen"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
+
 </manifest>
