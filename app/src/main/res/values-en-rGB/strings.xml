@@ -20,8 +20,9 @@
     <string name="welcome_desc_not_adapted">This device is not very adapted for this app and will reduce immersive behavior.</string>
     <string name="main_screen">Main screen</string>
     <string name="etcs_screen">ETCS screen</string>
-    <string name="main_screen_test">Main screen (TEST)</string>
-    <string name="etcs_screen_test">ETCS screen (TEST)</string>
+    <string name="siac_screen">SIAC screen</string>
+    <string name="kvb_screen">KVB screen</string>
+    <string name="indicators_screen">Indicators screen</string>
     <string name="speedometer">Speedometer</string>
     <string name="needle">Needle</string>
     <string name="tvm_hundred">TVM Hundred value</string>
@@ -29,4 +30,9 @@
     <string name="tvm_one">TVM Decimal value</string>
     <string name="mission">Mission</string>
     <string name="key">Key</string>
+    <string name="title_setting_page">Settings page</string>
+    <string name="server_online">Server online</string>
+    <string name="no_internet">No internet</string>
+    <string name="many_requests">Too many requests, retrying in:%d\\s</string>
+    <string name="server_error">Server error: %d</string>
 </resources>

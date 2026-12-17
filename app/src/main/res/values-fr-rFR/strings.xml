@@ -20,8 +20,9 @@
     <string name="welcome_desc_not_adapted">Cet appareil n\'est pas conçu pour être adapté avec cette application, ce qui reduit l\'immersion prévue.</string>
     <string name="main_screen">Écran principal</string>
     <string name="etcs_screen">Écran ETCS</string>
-    <string name="main_screen_test">Écran principal (TEST)</string>
-    <string name="etcs_screen_test">Écran ETCS (TEST)</string>
+    <string name="siac_screen">Écran SIAC</string>
+    <string name="kvb_screen">Écran KVB</string>
+    <string name="indicators_screen">Écran voyants</string>
     <string name="speedometer">Compteur de vitesse</string>
     <string name="needle">Aiguille</string>
     <string name="tvm_hundred">TVM Valeur centaine</string>
@@ -29,4 +30,9 @@
     <string name="tvm_one">TVM Valeur décimale</string>
     <string name="mission">Mission</string>
     <string name="key">Clé</string>
+    <string name="title_setting_page">Paramètres</string>
+    <string name="server_online">Serveur en ligne</string>
+    <string name="no_internet">Pas d\'internet</string>
+    <string name="many_requests">Trop de requêtes, nouvelle tentative dans: %d\\s</string>
+    <string name="server_error">Erreur serveur: %d</string>
 </resources>
