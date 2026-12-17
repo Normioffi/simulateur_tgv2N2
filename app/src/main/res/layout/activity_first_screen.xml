@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/FirstScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blue"
+    android:padding="20dp"
+    tools:context=".FirstScreen">
+
+    <ImageView
+        android:id="@+id/compteurGradue"
+        android:layout_width="500dp"
+        android:layout_height="500dp"
+        android:layout_marginRight="25dp"
+        android:contentDescription="@string/speedometer"
+        app:layout_constraintEnd_toStartOf="@+id/linearLayout"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/compteur_gradue" />
+
+    <ImageView
+        android:id="@+id/aiguille"
+        android:layout_width="500dp"
+        android:layout_height="500dp"
+        android:contentDescription="@string/needle"
+        android:keepScreenOn="true"
+        android:rotation="-152.5"
+        app:layout_constraintBottom_toBottomOf="@+id/compteurGradue"
+        app:layout_constraintEnd_toEndOf="@+id/compteurGradue"
+        app:layout_constraintStart_toStartOf="@+id/compteurGradue"
+        app:layout_constraintTop_toTopOf="@+id/compteurGradue"
+        app:srcCompat="@drawable/aiguille" />
+
+    <TextView
+        android:id="@+id/aiguilleVit"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:gravity="center"
+        android:text="100"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/compteurGradue"
+        app:layout_constraintEnd_toEndOf="@+id/compteurGradue"
+        app:layout_constraintStart_toStartOf="@+id/compteurGradue"
+        app:layout_constraintTop_toTopOf="@+id/compteurGradue"
+        tools:ignore="HardcodedText" />
+
+    <EditText
+        android:id="@+id/choosenSpeed"
+        android:layout_width="125dp"
+        android:layout_height="75dp"
+        android:layout_marginTop="75dp"
+        android:gravity="center"
+        android:hint="200"
+        android:inputType="numberDecimal"
+        android:maxLength="3"
+        android:singleLine="true"
+        android:textColor="@color/white"
+        android:textColorHint="#89898989"
+        android:textSize="40sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@+id/compteurGradue"
+        app:layout_constraintStart_toStartOf="@+id/compteurGradue"
+        app:layout_constraintTop_toBottomOf="@+id/compteurGradue"
+        tools:ignore="HardCodedText" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/tvmBar"
+        android:layout_width="500dp"
+        android:layout_height="200dp"
+        android:layout_marginEnd="25dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout"
+        app:layout_constraintEnd_toStartOf="@+id/linearLayout">
+
+        <TextView
+            android:id="@+id/tvmCent"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/tvm_hundred"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="100sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvmDix"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/tvm_ten"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="100sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/tvmUn"
+            app:layout_constraintStart_toEndOf="@+id/tvmCent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvmUn"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/tvm_one"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="100sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout"
+        android:layout_width="500dp"
+        android:layout_height="300dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/linearLayout"
+        app:layout_constraintStart_toStartOf="parent">
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="125dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:layout_editor_absoluteY="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <Button
+                android:id="@+id/flagBtn"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:background="@drawable/cube"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <Button
+                android:id="@+id/keyBtn"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/key_cube"
+                android:contentDescription="@string/key"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/flagBtn" />
+
+            <Button
+                android:id="@+id/testAvMBtn"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/cube"
+                android:text="@string/test_before_mission"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="17.5sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/keyBtn" />
+
+            <Button
+                android:id="@+id/testMissionBtn"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/cube"
+                android:text="@string/mission"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="17.5sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/testAvMBtn" />
+
+            <Button
+                android:id="@+id/arrowUpBtn"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/arrow_cube"
+                app:layout_constraintBottom_toTopOf="@id/arrowDownBtn"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <Button
+                android:id="@+id/arrowDownBtn"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/arrow_cube"
+                android:rotation="180"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
