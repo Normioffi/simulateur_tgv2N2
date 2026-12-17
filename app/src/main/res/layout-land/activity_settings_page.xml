@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settingsPage"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SettingsPage">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="@string/settings"
+        android:textAlignment="center"
+        android:textSize="27.5sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="5dp"
+
+        android:gravity="center"
+        android:text="@string/app_name"
+        android:textAlignment="center"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <ScrollView
+        android:id="@+id/scrollParams"
+        android:layout_width="match_parent"
+        android:layout_height="500dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView2">
+
+        <LinearLayout
+            android:id="@+id/linearParams"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:orientation="vertical"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:id="@+id/linearLayout2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:gravity="center"
+                    android:text="@string/generals"
+                    android:textAlignment="center"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="1200dp"
+                    android:layout_height="5dp"
+                    android:layout_gravity="center"
+                    android:src="@color/blue" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="5dp">
+
+                    <TextView
+                        android:id="@+id/defineUriTitle"
+                        android:layout_width="250dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="250dp"
+                        android:gravity="center"
+                        android:text="@string/url_http"
+                        android:textAlignment="center"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toTopOf="@+id/tdefineUriDesc"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.0" />
+
+                    <TextView
+                        android:id="@+id/tdefineUriDesc"
+                        android:layout_width="350dp"
+                        android:layout_height="50dp"
+                        android:gravity="center"
+                        android:text="@string/url_http_desc"
+                        android:textAlignment="center"
+                        android:textSize="13.5sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@+id/defineUriTitle"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/defineUriTitle"
+                        app:layout_constraintTop_toBottomOf="@+id/defineUriTitle" />
+
+                    <EditText
+                        android:id="@+id/urlSetter"
+                        android:layout_width="300dp"
+                        android:layout_height="50dp"
+                        android:allowUndo="true"
+                        android:hint="http://"
+                        android:inputType="textUri"
+                        android:saveEnabled="true"
+                        android:singleLine="true"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/defineUriTitle"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                        android:id="@+id/urlSetErrorMsg"
+                        android:layout_width="300dp"
+                        android:layout_height="20dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/not_http"
+                        android:textColor="@color/red"
+                        android:textSize="11sp"
+                        android:visibility="gone"
+
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/defineUriTitle"
+                        app:layout_constraintTop_toBottomOf="@+id/urlSetter"
+                        tools:ignore="HardcodedText" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="5dp">
+
+                    <TextView
+                        android:id="@+id/titleAutoBr"
+                        android:layout_width="250dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="250dp"
+                        android:gravity="center"
+                        android:text="@string/auto_br_reduce"
+                        android:textAlignment="center"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toTopOf="@+id/testAutoBr"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/testAutoBr"
+                        android:layout_width="400dp"
+                        android:layout_height="50dp"
+                        android:gravity="center"
+                        android:text="@string/auto_br_reduce_desc"
+                        android:textAlignment="center"
+                        android:textSize="13.5sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@+id/titleAutoBr"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/titleAutoBr"
+                        app:layout_constraintTop_toBottomOf="@+id/titleAutoBr" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/enableAutoBrightness"
+                        android:layout_width="50dp"
+                        android:layout_height="20dp"
+                        android:checked="true"
+                        android:gravity="center"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/titleAutoBr"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="5dp">
+
+                    <TextView
+                        android:id="@+id/titleInteractiveContent"
+                        android:layout_width="250dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="250dp"
+                        android:gravity="center"
+                        android:text="@string/interactive_screens"
+                        android:textAlignment="center"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toTopOf="@+id/textView4"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/textView4"
+                        android:layout_width="400dp"
+                        android:layout_height="50dp"
+                        android:gravity="center"
+                        android:text="Rendre interactif les différents écrans qui le supporte.\nÉcrans interactif: Écran principal, Écran SIAC\nÉcrans non interactif: Écran ETCS, Écran voyants, Écran nanomètres"
+                        android:textAlignment="center"
+                        android:textSize="13.5sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@+id/titleInteractiveContent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/titleInteractiveContent"
+                        app:layout_constraintTop_toBottomOf="@+id/titleInteractiveContent" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/enableInteractive"
+                        android:layout_width="50dp"
+                        android:layout_height="20dp"
+                        android:checked="true"
+                        android:gravity="center"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/titleInteractiveContent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="5dp">
+
+                    <TextView
+                        android:id="@+id/titleSmoothNeedleContent"
+                        android:layout_width="250dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="250dp"
+                        android:gravity="center"
+                        android:text="Aiguille douce"
+                        android:textAlignment="center"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toTopOf="@+id/SmoothNeedleDesc"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/SmoothNeedleDesc"
+                        android:layout_width="400dp"
+                        android:layout_height="50dp"
+                        android:gravity="center"
+                        android:text="Activer ou non l'animation douce de l'aiguille de vitesse."
+                        android:textAlignment="center"
+                        android:textSize="13.5sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@id/titleSmoothNeedleContent"
+                        app:layout_constraintStart_toStartOf="@+id/titleSmoothNeedleContent"
+                        app:layout_constraintTop_toBottomOf="@+id/titleSmoothNeedleContent" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/enableSmoothNeedle"
+                        android:layout_width="50dp"
+                        android:layout_height="20dp"
+                        android:checked="false"
+                        android:gravity="center"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/titleSmoothNeedleContent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:gravity="center"
+                    android:text="TVM"
+                    android:textAlignment="center"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/imageView11"
+                    android:layout_width="1200dp"
+                    android:layout_height="5dp"
+                    android:layout_gravity="center"
+                    android:src="@color/blue" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayout4"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="5dp"
+                    app:layout_constraintBottom_toTopOf="@+id/constraintLayout3"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintTop_toBottomOf="@+id/imageView11">
+
+
+                    <TextView
+                        android:id="@+id/defineTVMAnnounceDrawable"
+                        android:layout_width="250dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="250dp"
+                        android:gravity="center"
+                        android:text="Affichage d\'annonce TVM"
+                        android:textAlignment="center"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toTopOf="@+id/defineTVMDescAnnounceDrawable"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.0" />
+
+                    <TextView
+                        android:id="@+id/defineTVMDescAnnounceDrawable"
+                        android:layout_width="350dp"
+                        android:layout_height="50dp"
+                        android:gravity="center"
+                        android:text="Change l'aspect de l'annonce TVM.\nActif: Annonce losange blanc sur fond gris\nNon-actif: Annonce carré blanc"
+                        android:textAlignment="center"
+                        android:textSize="13.5sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@+id/defineTVMAnnounceDrawable"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/defineTVMAnnounceDrawable"
+                        app:layout_constraintTop_toBottomOf="@+id/defineTVMAnnounceDrawable" />
+
+                    <ImageView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginEnd="15dp"
+                        android:background="@color/blue"
+                        android:contentDescription="White cube"
+                        android:padding="1.5dp"
+                        android:src="@drawable/white_cube"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/changeTVMAnnounceAspect"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/changeTVMAnnounceAspect"
+                        android:layout_width="50dp"
+                        android:layout_height="20dp"
+                        android:checked="true"
+                        android:gravity="center"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/defineTVMAnnounceDrawable"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="15dp"
+                        android:background="@color/blue"
+                        android:contentDescription="White losange"
+                        android:padding="1.5dp"
+                        android:src="@drawable/white_los"
+
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/changeTVMAnnounceAspect"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayout3"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="5dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayout4">
+
+                    <TextView
+                        android:id="@+id/titleTVMSound"
+                        android:layout_width="250dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="250dp"
+                        android:gravity="center"
+                        android:text="Son TVM"
+                        android:textAlignment="center"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toTopOf="@+id/descTVMSound"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/descTVMSound"
+                        android:layout_width="350dp"
+                        android:layout_height="50dp"
+                        android:gravity="center"
+                        android:text="Activer ou non un son qui sera joué à chaque changement d'aspect de la TVM.\nFréquence son: 900 Hz"
+                        android:textAlignment="center"
+                        android:textSize="13.5sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@+id/titleTVMSound"
+
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/titleTVMSound"
+                        app:layout_constraintTop_toBottomOf="@+id/titleTVMSound" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/enableTVMSound"
+                        android:layout_width="50dp"
+                        android:layout_height="20dp"
+                        android:checked="true"
+                        android:gravity="center"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/titleTVMSound"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/saveBtn"
+
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="25dp"
+        android:text="@string/save"
+        app:layout_constraintBottom_toTopOf="@+id/versionTitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scrollParams" />
+
+    <TextView
+        android:id="@+id/versionTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="2.5dp"
+        android:text="@string/app_version"
+        app:layout_constraintBottom_toTopOf="@+id/versionCodeTitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/saveBtn" />
+
+    <TextView
+        android:id="@+id/versionCodeTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="@string/app_version_code"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/versionTitle" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
