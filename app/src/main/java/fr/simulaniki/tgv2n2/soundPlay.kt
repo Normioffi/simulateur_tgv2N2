@@ -6,7 +6,8 @@ import android.media.SoundPool
 
 object TVMSound {
     private var soundPool: SoundPool? = null
-    private var soundId: Int = 0
+    private var soundTvmId: Int = 0
+    private var soundEtcsId: Int = 0
     private var isLoaded = false
 
     fun init(context: Context) {
@@ -29,17 +30,28 @@ object TVMSound {
                 if (status == 0) isLoaded = true
             }
 
-            soundId = soundPool?.load(context.applicationContext, R.raw.tvmsound, 1) ?: 0
+            soundTvmId = soundPool?.load(context.applicationContext, R.raw.tvmsound, 1) ?: 0
+            soundEtcsId = soundPool?.load(context.applicationContext, R.raw.etcs, 1) ?: 0
         }
     }
 
-    fun play(context: Context) {
+    fun playTvm(context: Context) {
         if (soundPool == null) {
             init(context)
         }
 
         if (isLoaded) {
-            soundPool?.play(soundId, 1f, 1f, 0, 0, 1f)
+            soundPool?.play(soundTvmId, 1f, 1f, 0, 0, 1f)
+        }
+    }
+
+    fun playEtcs(context: Context) {
+        if (soundPool == null) {
+            init(context)
+        }
+
+        if (isLoaded) {
+            soundPool?.play(soundEtcsId, 1f, 1f, 0, 0, 1f)
         }
     }
 
