@@ -76,6 +76,7 @@ class FirstScreen : AppCompatActivity() {
             } else {
                 R.drawable.white_cube
             }
+        TVMSound.init(this@FirstScreen)
 
         hideStatusBar()
         setContentView(R.layout.activity_first_screen)
@@ -112,18 +113,22 @@ class FirstScreen : AppCompatActivity() {
         super.onStart()
         if (isTestMode) {
             startTVMTest()
+            TVMSound.init(this@FirstScreen)
         } else if (isOnline(this)) {
+            TVMSound.init(this@FirstScreen)
             startTelemetryLoop()
         }
     }
 
     override fun onStop() {
         stopActiveLoops()
+        TVMSound.release()
         super.onStop()
     }
 
     override fun onDestroy() {
         stopActiveLoops()
+        TVMSound.release()
         super.onDestroy()
     }
 
@@ -160,6 +165,9 @@ class FirstScreen : AppCompatActivity() {
                             if (autoBrightness) setBrightness(result.telemetry)
                             setTVM(result.telemetry.tvm)
                             setSpeed(result.telemetry.speed, smoothNeedle)
+                            if (result.telemetry.etcs.sounds.sound1 == 1f) {
+                                TVMSound.playEtcs(this@FirstScreen)
+                            }
                         }
                     } catch (e: CancellationException) {
                         throw e
@@ -245,7 +253,7 @@ class FirstScreen : AppCompatActivity() {
     private fun setTVM(tvm: Tvm) {
         if (tvm.enabled != 1) return
 
-        if (tvm.beep == 1) TVMSound.play(this)
+        if (tvm.beep == 1) TVMSound.playTvm(this)
 
         val code =
             when {

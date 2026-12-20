@@ -145,7 +145,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-
             <Button
                 android:id="@+id/flagBtn"
                 android:layout_width="match_parent"
@@ -160,10 +159,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_marginTop="15dp"
-                android:background="@drawable/key_cube"
+                android:background="@drawable/cube"
                 android:contentDescription="@string/key"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
+                android:foreground="@drawable/key"
+                android:foregroundGravity="center"
                 app:layout_constraintTop_toBottomOf="@id/flagBtn" />
 
             <Button
@@ -201,7 +202,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_marginBottom="15dp"
-                android:background="@drawable/arrow_cube"
+                android:background="@drawable/cube"
+                android:foreground="@drawable/arrow_up"
                 app:layout_constraintBottom_toTopOf="@id/arrowDownBtn"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
@@ -211,7 +213,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_marginBottom="15dp"
-                android:background="@drawable/arrow_cube"
+                android:background="@drawable/cube"
+                android:foreground="@drawable/arrow_up"
                 android:rotation="180"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
