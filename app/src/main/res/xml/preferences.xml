@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/generals">
+        <EditTextPreference
+            android:key="url"
+            android:summary="@string/url_http_desc"
+            android:title="@string/url_http" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="test"
+            android:summary="test_mode_desc"
+            android:title="test_mode" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:enabled="false"
+            android:key="autobr"
+            android:summary="@string/auto_br_reduce_desc"
+            android:title="@string/auto_br_reduce" />
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="interactive_screen"
+            android:summary="@string/interactive_screens_desc"
+            android:title="@string/interactive_screen" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:summary=""
+        android:title="TVM (Transmission Voie Machine)">
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="tvmSound"
+            android:summary="@string/tvm_sound_desc"
+            android:title="@string/tvm_sound" />
+        <DropDownPreference
+            android:entries="@array/announce_type"
+            android:entryValues="@array/announce_type"
+            android:key="tvm_announce"
+            android:summary="@string/tvm_announce_icons_desc"
+            android:title="@string/tvm_announce_shown">
+
+        </DropDownPreference>
+    </PreferenceCategory>
+</androidx.preference.PreferenceScreen>
