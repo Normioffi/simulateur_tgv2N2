@@ -35,4 +35,6 @@
     <string name="no_internet">Pas d\'internet</string>
     <string name="many_requests">Trop de requêtes, nouvelle tentative dans: %d\\s</string>
     <string name="server_error">Erreur serveur: %d</string>
+    <string name="test_mode_enabled">Mode test actif.</string>
+    <string name="no_link">Aucun lien défini.</string>
 </resources>
