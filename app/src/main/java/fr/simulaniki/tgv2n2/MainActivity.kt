@@ -7,9 +7,11 @@ import android.os.Bundle
 import android.provider.Settings
 import android.provider.Settings.SettingNotFoundException
 import android.util.Log
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -25,6 +27,13 @@ class MainActivity : AppCompatActivity() {
     private var url: String? = null
     private var brightness: Float? = null
     private var audioContext: Context? = null
+    private var isTest = false
+    lateinit var toMainScreen: Button
+    lateinit var toEtcsScreen: Button
+    lateinit var toKvbScreen: Button
+
+    // lateinit var toSiacScreen: Button
+    lateinit var toIndicatorsScreen: Button
 
     private lateinit var errorMsg: TextView
 
@@ -33,16 +42,22 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         url = loadSavedUrl()
-
+        toMainScreen = findViewById(R.id.toMainScreen)
+        toEtcsScreen = findViewById(R.id.toEtcsScreen)
+        toKvbScreen = findViewById(R.id.toKvbScreen)
+        // toSiacScreen = findViewById(R.id.toSiacScreen)
+        toIndicatorsScreen = findViewById(R.id.toIndicatorsScreen)
         val toHelpScreen = findViewById<ImageButton>(R.id.helpBtn)
         val toSettingsScreen = findViewById<ImageButton>(R.id.settingsBtn)
         errorMsg = findViewById(R.id.errorMsg)
-
-        val intentEtcsScreen = Intent(this, EtcsScreen::class.java)
+        isTest = getSharedPreferences("userSet", MODE_PRIVATE).getBoolean("TEST_MODE", false)
         val intentFirstScreen = Intent(this, LoadingScreen::class.java)
-        val intentHelpScreen = Intent(this, FirstScreen::class.java)
+        val intentEtcsScreen = Intent(this, EtcsScreen::class.java)
+        // val intentKvbScreen = Intent(this, EtcsScreen::class.java)
+        // val intentSiacScreen = Intent(this, SIACScreen::class.java)
         val intentVoyantsScreen = Intent(this, Voyants::class.java)
-        val intentSIACScreen = Intent(this, SIACScreen::class.java)
+        val intentHelpScreen = Intent(this, FirstScreen::class.java)
+        // val intentSIACScreen = Intent(this, SIACScreen::class.java)
         val intentSettingsScreen = Intent(this, SettingsPage::class.java)
 
         checkAccessBrightness(intentSettingsScreen)
@@ -50,6 +65,11 @@ class MainActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             audioContext = createAttributionContext("audioPlayback")
         }
+
+
+        /*toSiacScreen.setOnClickListener {
+            startActivity(intentHelpScreen)
+        }*/
 
         toHelpScreen.setOnClickListener {
             startActivity(intentHelpScreen)
@@ -60,8 +80,49 @@ class MainActivity : AppCompatActivity() {
             startActivity(intentSettingsScreen)
         }
 
-        if (!url.isNullOrBlank()) {
+        if (isTest) {
+            toMainScreen.isEnabled = true
+            toEtcsScreen.isEnabled = true
+            toIndicatorsScreen.isEnabled = true
+            toKvbScreen.isEnabled = true
+            errorMsg.text = getString(R.string.test_mode_enabled)
+            errorMsg.background = AppCompatResources.getDrawable(this, R.color.orange)
+            toMainScreen.setOnClickListener {
+                startActivity(intentFirstScreen)
+            }
+            toEtcsScreen.setOnClickListener {
+                startActivity(intentEtcsScreen)
+            }
+            toIndicatorsScreen.setOnClickListener {
+                startActivity(intentVoyantsScreen)
+            }
+            toKvbScreen.setOnClickListener {
+                startActivity(intentHelpScreen)
+            }
+        } else {
+            errorMsg.text = null
+            if (!url.isNullOrBlank()) {
             checkLH()
+                toMainScreen.setOnClickListener {
+                    startActivity(intentFirstScreen)
+                }
+                toEtcsScreen.setOnClickListener {
+                    startActivity(intentEtcsScreen)
+                }
+                toIndicatorsScreen.setOnClickListener {
+                    startActivity(intentVoyantsScreen)
+                }
+                toKvbScreen.setOnClickListener {
+                    startActivity(intentHelpScreen)
+                }
+            } else {
+                errorMsg.text = getString(R.string.no_link)
+                toMainScreen.isEnabled = false
+                toEtcsScreen.isEnabled = false
+                toIndicatorsScreen.isEnabled = false
+                toKvbScreen.isEnabled = false
+            }
+
         }
     }
 
@@ -120,18 +181,29 @@ class MainActivity : AppCompatActivity() {
                         when (result.code) {
                             200 -> {
                                 errorMsg.text = getString(R.string.server_online)
-
+                                toMainScreen.isEnabled = true
+                                toEtcsScreen.isEnabled = true
+                                toIndicatorsScreen.isEnabled = true
+                                toKvbScreen.isEnabled = true
                                 return@launch
                             }
 
                             429 -> {
                                 retryDelaySec = (result.retryAfter ?: DEFAULT_RETRY_SECONDS) as Int
                                 errorMsg.text = getString(R.string.many_requests, retryDelaySec)
+                                toMainScreen.isEnabled = false
+                                toEtcsScreen.isEnabled = false
+                                toIndicatorsScreen.isEnabled = false
+                                toKvbScreen.isEnabled = false
                                 delay((retryDelaySec * 1000L).milliseconds)
                             }
 
                             else -> {
                                 errorMsg.text = getString(R.string.server_error, result.code)
+                                toMainScreen.isEnabled = false
+                                toEtcsScreen.isEnabled = false
+                                toIndicatorsScreen.isEnabled = false
+                                toKvbScreen.isEnabled = false
                                 return@launch
                             }
                         }
